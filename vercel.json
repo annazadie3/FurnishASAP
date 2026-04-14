@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "manage.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "15mb",
+        "memory": 1024
+      },
+            "env": {
+                "APT_FLAGS": "-y"
+              },
+              "packages": {
+                "apt": "libpq-dev"
+              }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/manage.py"
+    }
+  ],
+  "env": {
+    "DJANGO_SETTINGS_MODULE": "furniture.settings"
+  }
+}
